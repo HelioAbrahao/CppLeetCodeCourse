@@ -1,56 +1,66 @@
-#include <iostream>
-#include <vector>
-#include <unordered_map>
+#include<iostream>
+#include<vector>
+#include<unordered_map>
 using namespace std;
 
 class Node{
-    public:
-        string key;
-        int value; 
+    public: 
+        string key; 
+        int value;
         Node* next; 
-
+    
         Node(string key, int value){
             this->key = key; 
-            this->value = value; 
-            next = nullptr;
+            this->value = value;
+            next = nullptr; 
         }
 };
 
 class HashTable{
-    private: 
-        static const int SIZE = 7;
-        Node* dataMap[SIZE];
+    private:
+        static const int SIZE = 7; // size of the array that we're using for our address space. 
+        Node* dataMap[SIZE]; 
+        // dataMap is an array with 7 positions.
+        // Each position stores a pointer to a Node.
 
-    public:     
+
+        // HashTable* myHashTable = new HashTable(); 
+
+        /*
+        When a class has no constructor defined, C++ automatically generates a default constructor:
+            HashTable * myHashTable = new HashTable();
+        Works because the compiler creates something similar to: 
+            HashTable(){
+            }
+
+        However, this defauls constructor does not initialize the elements of: 
+            Node* dataMap[SIZE];
+        So, the pointers may contain garbage values. 
+        To initialize all positions as empty, you should define your own constructor: 
         HashTable(){
             for(int i = 0; i < SIZE; i++){
                 dataMap[i] = nullptr; 
             }
         }
+        This ensures that every bucket in the hash table starts in a valid state. 
+        */
 
-        ~HashTable(){
-            for(int i = 0; i < SIZE; i++){
-                Node* head = dataMap[i];
-                Node* temp = head; 
-                while(head != nullptr){
-                    head = head->next;
-                    delete temp; 
-                    temp = head; 
-                }
-            }
-        }
-
+    
+    public: 
         void printTable(){
             for(int i = 0; i < SIZE; i++){
-                cout << i << ":" << endl;
-                Node* temp = dataMap[i]; 
-                if(temp != nullptr){
-                    while(temp != nullptr){
-                        cout << "[" << temp->key << ", " << temp->value << "]" << endl; 
-                        temp = temp->next; 
+                if(dataMap[i] == nullptr){
+                    cout << i << ":" << endl;
+                } else {
+                    cout << i << ":";
+                    if(dataMap[i]){
+                        Node* temp = dataMap[i];
+                        while(temp){
+                            cout << " {" << temp->key << ", " << temp->value << "}" << endl; 
+                            temp = temp->next; 
+                        }
                     }
                 }
-                cout << endl; 
             }
         }
 
@@ -58,162 +68,141 @@ class HashTable{
             int hash = 0; 
             for(int i = 0; i < key.length(); i++){
                 int asciiValue = int(key[i]); 
-                int hash = (hash + asciiValue * 23) % SIZE; 
+                // All of the letters that are in the key have an equivalent decimal value. 
+                hash = (hash + asciiValue * 23) % SIZE; // If you divide by seven the remainder can be anywhere from 0 to 6. And our address space goes zero through six. 
+                // The reason I multiply this by the number 23 is if you multiply it by a prime number, it makes the results more random. 
             }
             return hash; 
         }
 
         void set(string key, int value){
-            int index = hash(key);
-            Node* newNode = new Node(key, value); 
+            int index = hash(key); 
+            Node* newNode = new Node(key, value);
             if(dataMap[index] == nullptr){
-                dataMap[index] = newNode; 
+                dataMap[index] = newNode;
             } else {
                 Node* temp = dataMap[index];
                 while(temp->next != nullptr){
-                    temp = temp->next;
+                    temp = temp->next; 
                 }
                 temp->next = newNode; 
             }
         }
 
         int get(string key){
-            int index = hash(key); 
-            Node* temp = dataMap[index];
+            int index = hash(key);
+            Node* temp = dataMap[index]; 
             while(temp != nullptr){
-                if(temp->key == key){
-                    return temp->value;
-                }
+                if(temp->key == key) return temp->value; 
                 temp = temp->next; 
             }
-            return 0;
+            return 0; 
         }
-
-        vector<string> keys(){
-            vector<string> allKeys; 
-
+    
+        vector<string> keys (){
+            vector<string> allKeys;
             for(int i = 0; i < SIZE; i++){
                 Node* temp = dataMap[i]; 
                 while(temp != nullptr){
                     allKeys.push_back(temp->key); 
-                    temp = temp->next; 
+                    temp = temp->next;
                 }
             }
             return allKeys; 
         }
 
-        bool itemInCommon(vector<int> v1, vector<int> v2){
-            unordered_map <int, bool> mapa; 
 
-            for(const int& temp : v1){
-                mapa[temp] = true;
-            }
+        /*
+        Not the solution they'll be looking for in the interview: 
 
-            for(const int& temp : v2){
-                if(mapa.find(temp) != mapa.end()){
-                    return true;
+        bool itemInCommon(vector<int> vect1, vector<int> vect2){
+            for(auto i : vect1){
+                for(auto j : vect2){
+                    if(i == j) return true;
                 }
+            } 
+            return false; 
+        }
+        */
+};
+
+bool itemInCommon(vector<int> vect1, vector<int> vect2){
+            /*
+            1 3 5
+            2 4 5
+
+            Using hash table: 
+            {
+             1: true,
+             3: true,
+             5: true
             }
+
+            * O(n) is much more efficient than O(n^2).
+            */
+
+            unordered_map<int, bool> myMap; 
+
+            for(auto i : vect1){
+                myMap.insert({i, true}); 
+            }
+
+            for(auto j : vect2){
+                if(myMap[j]) return true; 
+            }
+            
             return false; 
         }
 
-        vector<int> findDuplicated(const vector<int>& nums){
-//                       numero  quantidade
-            unordered_map <int,   int> mapa;
-            vector <int> duplicatas; 
-            
-            for(const int& temp : nums){
-                mapa[temp]++;
-            }
-            // Nesse ponto do código, eu já tenho todas as quantidade de aparições do número no vetor estabelecidas no second de cada elemento do unordered_map. Pensar nisso agora. 
-
-            for(const auto& temp : mapa){
-                if(temp.second > 1){
-                    duplicatas.push_back(temp.first); 
-                }
-            }
-            return duplicatas; 
-        }
-        // Como verificar a possibilidade de duplicatas e ainda inseri-las em um outro vetor para que assim possamos retorna-lo. É possível fazer isso usando um unordered_map, onde a chave é o número em si, e o valor é quantas vezes esse número aparece naquele vetor. Fazemos um loop onde realizamos essa verificação e depois fazemos outro loop para inserir os números no vetor desejado. PENSAR COM PACIÊNCIA! 
-
-        char firstNonRepeatingChar(const string& input_string){
-            unordered_map <char, int> mapa; 
-
-            if(input_string.empty()) return '\0'; 
-
-            for(const char& temp : input_string){
-                mapa[temp]++; 
-            }
-            
-            for(const char& temp : input_string){
-                if(mapa[temp] == 1){
-                    return temp; 
-                }
-            }
-
-            return '\0'; 
-        }
-
-
-};
-
-/*
-HT: First Non-Repeating Character ( ** Interview Question)
-
-Implement a function called firstNonRepeatingChar() that finds and returns the first non-repeating character in a given string.
-
-
-Input:
-The function takes a constant reference to a string input_string.
-
-
-Output:
-The function should return a character which is the first non-repeating character in the input string. If no non-repeating character is found, the function should return a null character ('\0').
-
-
-Constraints:
-
-    The input string may contain any printable ASCII characters.
-
-
-Examples:
-
-Consider the following input string:
-
-    input_string: "programming"
-
-After calling firstNonRepeatingChar(input_string), the result should be:
-
-    'p'
-
-
-
-Consider the following input string:
-
-    input_string: "truetalent"
-
-After calling firstNonRepeatingChar(input_string), the result should be:
-
-    'r'
-
-
-
-Consider the following input string:
-
-    input_string: "aabbcc"
-
-After calling firstNonRepeatingChar(input_string), the result should be:
-
-    '\0'
-*/
-
-
-
 int main(){
-    HashTable* myHash = new HashTable(); 
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    cout.tie(nullptr); 
 
+    /*
+    HashTable* myHashTable = new HashTable(); 
 
+    myHashTable->set("nails", 100);
+    myHashTable->set("tile", 50); 
+    myHashTable->set("lumber", 80); 
 
+    myHashTable->set("bolts", 200);
+    myHashTable->set("screws", 140);
+    
+    cout << "lumber: " << myHashTable->get("lumber") << endl; 
+    cout << "bolts:  " << myHashTable->get("bolts") << endl;
 
-    return 0;
+    cout << endl; 
+
+    myHashTable->printTable(); 
+    */
+
+    /*
+    HashTable* myHashTable = new HashTable(); 
+
+    myHashTable->set("paint", 20);
+    myHashTable->set("bolts", 40);
+    myHashTable->set("nails", 100);
+    myHashTable->set("tile", 50);
+    myHashTable->set("lumber", 80);
+
+    myHashTable->printTable(); 
+
+    vector<string> myKeys = myHashTable->keys();
+    
+    // for(int i = 0; i < myKeys.size(); i++){
+    //     cout << myKeys[i] << " "; 
+    // }
+
+    for(auto key : myKeys){
+        cout << key << " "; 
+    }
+    */
+
+    vector<int> vect1 {1, 3, 6};
+    vector<int> vect2 {2, 4, 5};
+
+    cout << itemInCommon(vect1, vect2); 
+
+    return 0; 
 }
