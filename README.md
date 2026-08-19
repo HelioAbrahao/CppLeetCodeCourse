@@ -1,73 +1,103 @@
 # CppLeetCodeCourse
 
-Este repositório contém códigos, exercícios e implementações desenvolvidos durante o estudo de **Estruturas de Dados e Algoritmos em C++**, com foco na resolução de problemas no estilo **LeetCode** e no reforço dos fundamentos da linguagem.
+Códigos, exercícios e implementações desenvolvidos durante o estudo de Estruturas de Dados e Algoritmos em C++, com foco em problemas no estilo LeetCode e no reforço dos fundamentos da linguagem.
 
-O objetivo principal é consolidar conceitos essenciais de estruturas de dados por meio de implementações práticas, exercícios de treino e variações de código.
+## Objetivo
 
----
+Consolidar conceitos essenciais de estruturas de dados através de implementações práticas, exercícios de treino e variações de código — reforçando fundamentos, desenvolvendo raciocínio algorítmico e servindo como material de estudo e consulta.
 
-## Conteúdos Abordados
+## Conteúdos abordados
 
-Os arquivos presentes neste repositório contemplam, entre outros, os seguintes temas:
+**Estruturas de dados lineares**
+- Listas encadeadas (simples, duplamente encadeadas e ordenadas)
+- Pilhas (Stack)
+- Filas (Queue)
 
-- Estruturas de dados lineares:
-  - Listas encadeadas (simples, duplamente encadeadas e ordenadas)
-  - Pilhas (Stack)
-  - Filas (Queue)
-- Estruturas de dados não lineares:
-  - Árvores binárias
-  - Heap
-  - Grafos (introdução)
+**Estruturas de dados não lineares**
+- Árvores binárias de busca (Binary Search Tree)
+- Heap
+- Grafos (introdução)
+
+**Outros tópicos**
 - Tabelas hash (Hash Table)
 - Manipulação de ponteiros
 - Classes e conceitos básicos de Programação Orientada a Objetos
-- Exercícios práticos e versões de treinamento (Training)
 
----
+## Organização
 
-## Organização do Repositório
+Cada arquivo representa uma implementação ou exercício específico. Arquivos com o sufixo `Training` correspondem a versões utilizadas para prática e reforço dos conceitos já estudados (ex: `HashTable.cpp` → `HashTableTraining.cpp`).
 
-Os arquivos estão organizados de forma direta, onde cada código representa uma implementação ou exercício específico.  
-Arquivos com o sufixo `Training` correspondem a versões utilizadas para prática e reforço dos conceitos estudados.
+## Linguagem e ferramentas
 
-Exemplos de arquivos:
-- `BinarySearchTree.cpp`
-- `DoublyLinkedList.cpp`
-- `HashTable.cpp`
-- `Stack.cpp`
-- `Queue.cpp`
-- `graphs.cpp`
-- `heap.cpp`
+- **Linguagem**: C++
+- **Compilador**: GCC (ou equivalente)
+- **Ambiente de desenvolvimento**: VS Code
+- **Controle de versão**: Git
 
----
+## Como compilar e rodar
 
-## Linguagem e Ferramentas
-
-- Linguagem: C++
-- Compilador: GCC (ou equivalente)
-- Ambiente de desenvolvimento: VS Code
-- Sistema de controle de versão: Git
-
----
-
-## Objetivo do Repositório
-
-Este repositório tem como finalidade:
-
-- Reforçar os fundamentos de Estruturas de Dados em C++
-- Desenvolver lógica e raciocínio algorítmico
-- Servir como material de estudo e consulta
-- Apoiar a resolução de problemas de plataformas como o LeetCode
-
----
+```bash
+g++ -std=c++17 -o nomeDoArquivo nomeDoArquivo.cpp
+./nomeDoArquivo
+```
 
 ## Observações
 
-Os códigos foram desenvolvidos com fins educacionais e podem conter soluções simplificadas ou diferentes abordagens para o mesmo problema, visando o aprendizado progressivo.
-
----
+Os códigos foram desenvolvidos com fins educacionais e podem conter soluções simplificadas ou abordagens diferentes para o mesmo problema, refletindo o aprendizado progressivo ao longo do curso.
 
 ## Autor
 
-Hélio Abrahão  
-Estudante de Ciência da Computação
+Hélio Abrahão — Estudante de Ciência da Computação
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+# CppLeetCodeCourse
+
+Code, exercises, and implementations developed while studying Data Structures and Algorithms in C++, focused on LeetCode-style problems and reinforcing language fundamentals.
+
+## Goal
+
+Consolidate essential data structure concepts through practical implementations, training exercises, and code variations — strengthening fundamentals, developing algorithmic reasoning, and serving as study/reference material.
+
+## Topics covered
+
+**Linear data structures**
+- Linked lists (singly, doubly, and sorted)
+- Stacks
+- Queues
+
+**Non-linear data structures**
+- Binary Search Trees
+- Heaps
+- Graphs (introductory)
+
+**Other topics**
+- Hash tables
+- Pointer manipulation
+- Classes and basic Object-Oriented Programming concepts
+
+## Organization
+
+Each file represents a specific implementation or exercise. Files with the `Training` suffix are practice versions used to reinforce concepts already studied (e.g., `HashTable.cpp` → `HashTableTraining.cpp`).
+
+## Language and tools
+
+- **Language**: C++
+- **Compiler**: GCC (or equivalent)
+- **Development environment**: VS Code
+- **Version control**: Git
+
+## How to compile and run
+
+```bash
+g++ -std=c++17 -o fileName fileName.cpp
+./fileName
+```
+
+## Notes
+
+The code was written for educational purposes and may contain simplified solutions or different approaches to the same problem, reflecting progressive learning throughout the course.
+
+## Author
+
+Hélio Abrahão — Computer Science student
