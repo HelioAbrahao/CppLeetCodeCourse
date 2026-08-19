@@ -8,17 +8,17 @@ class Heap{
         vector<int> heap;
  
         int leftChild(int index){
-            return 2 * index; // começando a colocar os elementos no índice 1
-//          return 2 * index + 1; // começando a colocar os elemento no índice 0
+//          return 2 * index; // começando a colocar os elementos no índice 1
+            return 2 * index + 1; // começando a colocar os elemento no índice 0
         }
 
         int rightChild(int index){
-            return 2 * index + 1; // começando a colocar os elementos no índice 1
-//          return 2 * index + 2; // começando a colocar os elementos no índice 0 
+//          return 2 * index + 1; // começando a colocar os elementos no índice 1
+            return 2 * index + 2; // começando a colocar os elementos no índice 0 
         }
 
         int parent(int index){
-            return index/2; 
+            return (index - 1)/2; 
         }
 
         void swap(int index1, int index2){
